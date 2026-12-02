@@ -4,7 +4,7 @@ Tags: trustpilot, reviews, testimonials, trust badges, social proof
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Easily embed and showcase Trustpilot reviews on your WordPress site to build trust and boost conversions.
@@ -28,8 +28,8 @@ Reviewkit makes it effortless to tap into that goldmine with a single click. Our
 * **Trust & Rating Badges:** Display your TrustScore, star rating, and review count with sleek badge widgets. These instant trust seals boost credibility at a glance.
 * **Advanced Filtering:** Lets you highlight your best feedback. Filter reviews by star rating or date to display only 5-star ratings, top feedback quotes, or the newest testimonials.
 * **Easy Setup & Flexibility:** Just install and connect your Trustpilot business account — no API keys or coding required. Then use shortcodes to place reviews anywhere, from homepage to product pages.
-* **Widget Builder [Pro]
-* **Fetch More Reviews[Pro]
+* **Widget Builder [Pro]**
+* **Fetch More Reviews[Pro]**
 
 **Showcase Your Reviews Anywhere**
 
@@ -119,6 +119,10 @@ Reviewkit is designed to work with any properly coded WordPress theme. The widge
 
 
 == Changelog ==
+
+= 1.2.5 - 01/12/2026 =
+- Added: Cyber Monday Deals Notice
+- Few minor bug fixes & improvements
 
 = 1.2.4 - 24/11/2026 =
 - Improvement: Tested up to WordPress version 7.2

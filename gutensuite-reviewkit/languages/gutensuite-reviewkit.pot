@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Reviewkit 1.2.3\n"
+"Project-Id-Version: Reviewkit 1.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gutensuite-reviewkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T07:48:19+00:00\n"
+"POT-Creation-Date: 2026-11-30T20:32:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gutensuite-reviewkit\n"
@@ -56,25 +56,39 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: includes/Admin/Notice.php:207
-msgid "Introducing Reviewkit Pro"
+#: includes/Admin/Notice.php:319
+msgid "Cyber Monday"
 msgstr ""
 
-#. translators: %s: promotion link
-#: includes/Admin/Notice.php:213
-#, php-format
-msgid "Build review widgets without code, now at %s."
+#: includes/Admin/Notice.php:321
+msgid "Reviewkit Pro is on sale"
 msgstr ""
 
-#: includes/Admin/Notice.php:214
-msgid "Black Friday prices"
+#: includes/Admin/Notice.php:324
+msgid "Build review widgets without code. Every plan is discounted through Dec 7."
 msgstr ""
 
-#: includes/Admin/Notice.php:219
+#: includes/Admin/Notice.php:328
+msgid "Plans start at"
+msgstr ""
+
+#: includes/Admin/Notice.php:333
+msgid "Ends Dec 7"
+msgstr ""
+
+#: includes/Admin/Notice.php:338
+msgid "Claim the deal"
+msgstr ""
+
+#: includes/Admin/Notice.php:341
 msgid "Dismiss this notice"
 msgstr ""
 
-#: includes/Admin/Notice.php:261
+#: includes/Admin/Notice.php:375
+msgid "Sale ended"
+msgstr ""
+
+#: includes/Admin/Notice.php:414
 msgid "You are not allowed to do that."
 msgstr ""
 
