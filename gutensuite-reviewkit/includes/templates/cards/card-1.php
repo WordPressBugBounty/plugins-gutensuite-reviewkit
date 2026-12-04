@@ -35,4 +35,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
     <h4 class="gutensuite-reviewkit-reviews__item-title"><?php echo esc_html( $review->reviewTitle ); // phpcs:ignore ?></h4>
     <p class="gutensuite-reviewkit-reviews__item-content"><?php echo esc_html( $review->reviewBody ); // phpcs:ignore ?></p>
+
+	<?php
+	$review_url = gtp_get_review_url( $review );
+	if ( $review_url ) :
+		?>
+		<div class="gutensuite-reviewkit-reviews__item-footer">
+			<a class="gutensuite-reviewkit-reviews__item-link" href="<?php echo esc_url( $review_url ); ?>" target="_blank" rel="noopener noreferrer nofollow">
+				<?php echo esc_html__( 'View on Trustpilot', 'gutensuite-reviewkit' ); ?>
+			</a>
+		</div>
+	<?php endif; ?>
 </article>

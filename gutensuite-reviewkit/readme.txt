@@ -4,7 +4,7 @@ Tags: trustpilot, reviews, testimonials, trust badges, social proof
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Easily embed and showcase Trustpilot reviews on your WordPress site to build trust and boost conversions.
@@ -119,6 +119,16 @@ Reviewkit is designed to work with any properly coded WordPress theme. The widge
 
 
 == Changelog ==
+
+= 1.2.6 - 03/12/2026 =
+- New: "View on Trustpilot" link on every review card, linking directly to the original review on Trustpilot
+- Improved: Review link footer styled to match the dashboard review card
+- Improved: Review URLs are normalized and validated before output
+- Improved: Widget builder now previews Pro card styles, review link text and "Link Whole Card" options
+- Developer: Added `gutensuite/reviewkit/card_template_path` filter to allow custom card templates in Load More and numbered pagination
+- Fixed: Redundant arrow icon showing on the full-card link overlay
+- Removed: Unused template backup file
+- Few minor bug fixes & improvements
 
 = 1.2.5 - 01/12/2026 =
 - Added: Cyber Monday Deals Notice

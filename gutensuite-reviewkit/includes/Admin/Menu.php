@@ -36,7 +36,6 @@ class Menu {
 			'gutensuite/reviewkit',
 			array( $this, 'load_main_template' )
 		);
-		apply_filters( 'gutensuite/reviewkit/license_page', false );
 	}
 
 	/**

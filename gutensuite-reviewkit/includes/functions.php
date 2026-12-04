@@ -173,3 +173,27 @@ if( ! function_exists( 'gtp_get_truncated_review_text' ) ) {
 		return $text;
 	}
 }
+
+if ( ! function_exists( 'gtp_get_review_url' ) ) {
+	/**
+	 * Get the Trustpilot URL of a single review.
+	 *
+	 * Trustpilot API returns urls like https://www.trustpilot.com/reviews//{id}.
+	 * Collapse duplicate slashes (keeping the protocol) and validate the result.
+	 *
+	 * @param object|array $review Review data.
+	 * @return string Escaped-ready URL or empty string.
+	 */
+	function gtp_get_review_url( $review ) {
+		$review = (array) $review;
+		$url    = isset( $review['reviewUrl'] ) ? trim( (string) $review['reviewUrl'] ) : '';
+
+		if ( '' === $url ) {
+			return '';
+		}
+
+		$url = preg_replace( '#(?<!:)/{2,}#', '/', $url );
+
+		return wp_http_validate_url( $url ) ? $url : '';
+	}
+}

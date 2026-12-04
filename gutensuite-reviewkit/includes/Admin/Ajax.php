@@ -182,6 +182,7 @@ class Ajax {
 		$paged_reviews    = array_slice( $filtered_reviews, $offset, $per_page );
 		$atts = apply_filters('gutensuite_reviewkit/tp_review_atts', $_POST);
 		$card_path = apply_filters('gutensuite/reviewkit/pro_root_dir_path', GUTENSUITE_REVIEWKIT_ROOT_DIR_PATH) . 'includes/templates/cards/card-1.php';
+		$card_path = apply_filters( 'gutensuite/reviewkit/card_template_path', $card_path, $atts );
 		
 		ob_start();
 		foreach ( $paged_reviews as $key => $review ) {
@@ -219,6 +220,7 @@ class Ajax {
 		$review_data = gtp_get_sorted_reviews( $review_data, $sort );
 		$atts = apply_filters('gutensuite_reviewkit/tp_review_atts', $_POST);
 		$card_path = apply_filters('gutensuite/reviewkit/pro_root_dir_path', GUTENSUITE_REVIEWKIT_ROOT_DIR_PATH) . 'includes/templates/cards/card-1.php';
+		$card_path = apply_filters( 'gutensuite/reviewkit/card_template_path', $card_path, $atts );
 
 		$filtered_reviews = array_filter(
 			$review_data,

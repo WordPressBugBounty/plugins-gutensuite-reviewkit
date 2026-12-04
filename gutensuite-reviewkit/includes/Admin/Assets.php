@@ -19,6 +19,7 @@ class Assets {
 			return;
 		}
 		remove_all_actions( 'admin_notices' );
+		do_action( 'gutensuite_reviewkit_notices' );
 		$dependencies = include_once GUTENSUITE_REVIEWKIT_ASSETS_DIR_PATH . 'js/gutensuite-reviewkit.core.min.asset.php';
 		wp_enqueue_style( 'gutensuite-reviewkit-admin', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'js/gutensuite-reviewkit.core.min.css', array( 'wp-components' ), $dependencies['version'], 'all' );
 		wp_enqueue_script(
@@ -62,10 +63,6 @@ class Assets {
 	 * Enqueue frontend assets for shortcodes
 	 */
 	public function enqueue_frontend_assets() {
-		// if ( ! \Gutensuite\Reviewkit\Shortcodes::has_shortcodes_on_page() ) {
-		// 	return;
-		// }
-
 		if ( ! file_exists( GUTENSUITE_REVIEWKIT_ASSETS_DIR_PATH . 'js/gutensuite-shortcode/index.min.css' ) ) {
 			return;
 		}

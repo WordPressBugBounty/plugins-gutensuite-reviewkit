@@ -18,8 +18,19 @@ class Notice {
 	 * Register hooks.
 	 */
 	public function __construct() {
-		add_action( 'admin_notices', array( $this, 'render_notice' ) );
+		add_action( 'gutensuite_reviewkit_notices', array( $this, 'gutensuite_reviewkit_notices' ) );
+		do_action( 'gutensuite_reviewkit_notices' );
 		add_action( 'wp_ajax_gutensuite_reviewkit_dismiss_pro_notice', array( $this, 'ajax_dismiss' ) );
+	}
+
+
+	/**
+	 * Add a custom action hook for the notice.
+	 *
+	 * @return void
+	 */
+	public function gutensuite_reviewkit_notices() {
+		add_action( 'admin_notices', array( $this, 'render_notice' ) );
 	}
 
 	/**
@@ -37,7 +48,7 @@ class Notice {
 		}
 
 		$screen = get_current_screen();
-		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins' ), true ) ) {
+		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins', 'toplevel_page_gutensuite/reviewkit' ), true ) ) {
 			return false;
 		}
 
