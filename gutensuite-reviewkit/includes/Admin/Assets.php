@@ -80,8 +80,8 @@ class Assets {
 		wp_register_script( 'gutensuite-reviewkit-swiper', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'lib/swiper.min.js', array(), GUTENSUITE_REVIEWKIT_VERSION, true );
 		wp_register_script( 'gutensuite-reviewkit-review-carousel', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'lib/review-carousel.js', array( 'jquery', 'gutensuite-reviewkit-swiper' ), GUTENSUITE_REVIEWKIT_VERSION, true );
 
-		wp_register_style( 'gutensuite-reviewkit-pagination', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'js/gutensuite-shortcode/index.min.css', array(), time() );
-		wp_register_script( 'gutensuite-reviewkit-pagination', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'lib/review-grid-pagination.js', array( 'jquery' ), time(), true );
+		wp_register_style( 'gutensuite-reviewkit-pagination', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'js/gutensuite-shortcode/index.min.css', array(), GUTENSUITE_REVIEWKIT_VERSION );
+		wp_register_script( 'gutensuite-reviewkit-pagination', GUTENSUITE_REVIEWKIT_ASSETS_URI . 'lib/review-grid-pagination.js', array( 'jquery' ), GUTENSUITE_REVIEWKIT_VERSION, true );
 		
 		wp_localize_script(
 			'gutensuite-reviewkit-pagination',

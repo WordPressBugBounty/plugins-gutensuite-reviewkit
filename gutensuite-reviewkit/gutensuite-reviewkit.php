@@ -3,13 +3,14 @@
  * Plugin Name:       Reviewkit
  * Plugin URI:        https://reviewkit.gutensuite.net
  * Description:       Easily embed and showcase Trustpilot reviews on your WordPress site to build trust and boost conversions.
- * Version:           1.2.6
+ * Version:           1.2.7
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            GutenSuite
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       gutensuite-reviewkit
+ * Domain Path: 	  /languages
  *
  * @package GutenSuite Reviewkit
  */
@@ -62,7 +63,7 @@ if ( ! class_exists( 'Gutensuite_Reviewkit' ) ) {
 		 * Defines CONSTANTS for Whole plugins.
 		 */
 		public function define_constants() {
-			define( 'GUTENSUITE_REVIEWKIT_VERSION', '1.2.6' );
+			define( 'GUTENSUITE_REVIEWKIT_VERSION', '1.2.7' );
 			define( 'GUTENSUITE_REVIEWKIT_SLUG', 'gutensuite-reviewkit' );
 			define( 'GUTENSUITE_REVIEWKIT_PLUGIN_ROOT_URI', plugins_url( '/', __FILE__ ) );
 			define( 'GUTENSUITE_REVIEWKIT_ROOT_DIR_PATH', plugin_dir_path( __FILE__ ) );
@@ -95,7 +96,7 @@ if ( ! class_exists( 'Gutensuite_Reviewkit' ) ) {
 		}
 
 		public function load_textdomain() {
-			load_plugin_textdomain( 'gutensuite-reviewkit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
+			load_plugin_textdomain( 'gutensuite-reviewkit', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 		}
 
 		/**

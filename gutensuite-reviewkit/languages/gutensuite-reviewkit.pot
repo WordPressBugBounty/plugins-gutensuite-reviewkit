@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Reviewkit 1.2.6\n"
+"Project-Id-Version: Reviewkit 1.2.7\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gutensuite-reviewkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T14:11:52+00:00\n"
+"POT-Creation-Date: 2026-12-08T11:18:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gutensuite-reviewkit\n"
@@ -56,39 +56,27 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: includes/Admin/Notice.php:330
-msgid "Cyber Monday"
+#: includes/Admin/Notice.php:326
+msgid "New in Reviewkit Pro v1.2.0"
 msgstr ""
 
-#: includes/Admin/Notice.php:332
-msgid "Reviewkit Pro is on sale"
+#: includes/Admin/Notice.php:328
+msgid "Meet the Smart Notification Bar"
 msgstr ""
 
-#: includes/Admin/Notice.php:335
-msgid "Build review widgets without code. Every plan is discounted through Dec 7."
+#: includes/Admin/Notice.php:331
+msgid "Show your latest Trustpilot reviews in a floating notification bar that updates as new reviews arrive. Now available in Reviewkit Pro."
 msgstr ""
 
-#: includes/Admin/Notice.php:339
-msgid "Plans start at"
+#: includes/Admin/Notice.php:353
+msgid "Learn more"
 msgstr ""
 
-#: includes/Admin/Notice.php:344
-msgid "Ends Dec 7"
-msgstr ""
-
-#: includes/Admin/Notice.php:349
-msgid "Claim the deal"
-msgstr ""
-
-#: includes/Admin/Notice.php:352
+#: includes/Admin/Notice.php:356
 msgid "Dismiss this notice"
 msgstr ""
 
-#: includes/Admin/Notice.php:386
-msgid "Sale ended"
-msgstr ""
-
-#: includes/Admin/Notice.php:425
+#: includes/Admin/Notice.php:399
 msgid "You are not allowed to do that."
 msgstr ""
 
@@ -268,21 +256,25 @@ msgid "Avg. Reply Time"
 msgstr ""
 
 #: react_app/components/containers/reviews/TrustpilotBusinessPage.jsx:152
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:154
 msgid "days"
 msgstr ""
 
 #: react_app/components/helper/input-fields.js:84
 #: react_app/components/teasers/builder-modal/carousel-settings.jsx:11
+#: react_app/components/teasers/builder-modal/display-rules.jsx:19
 msgid "Desktop"
 msgstr ""
 
 #: react_app/components/helper/input-fields.js:85
 #: react_app/components/teasers/builder-modal/carousel-settings.jsx:12
+#: react_app/components/teasers/builder-modal/display-rules.jsx:20
 msgid "Tablet"
 msgstr ""
 
 #: react_app/components/helper/input-fields.js:86
 #: react_app/components/teasers/builder-modal/carousel-settings.jsx:13
+#: react_app/components/teasers/builder-modal/display-rules.jsx:21
 msgid "Mobile"
 msgstr ""
 
@@ -426,7 +418,7 @@ msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:9
 #: react_app/components/teasers/builder-modal/carousel-settings.jsx:48
-#: react_app/components/teasers/builder-modal/index.jsx:105
+#: react_app/components/teasers/builder-modal/index.jsx:165
 msgid "Carousel Options"
 msgstr ""
 
@@ -727,6 +719,82 @@ msgstr ""
 msgid "Show previous and next arrow buttons on the carousel."
 msgstr ""
 
+#: react_app/components/teasers/builder-modal/display-rules.jsx:5
+msgid "Entire site"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:6
+msgid "Only selected pages"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:7
+msgid "Entire site except selected pages"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:11
+msgid "Front page"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:12
+msgid "Blog home"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:13
+msgid "Archives"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:14
+msgid "Search results"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:15
+msgid "404 page"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:19
+msgid "Screens wider than 1024 px."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:20
+msgid "Screens from 768 to 1024 px."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:21
+msgid "Screens up to 767 px."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:34
+msgid "Where to show"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:35
+msgid "Choose which pages show this notification."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:38
+msgid "Show on"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:50
+msgid "Pages"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:51
+msgid "Search pages, posts, products…"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:55
+msgid "Special pages"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:69
+msgid "Devices"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/display-rules.jsx:70
+msgid "At least one device must stay on."
+msgstr ""
+
 #: react_app/components/teasers/builder-modal/display-settings.jsx:36
 msgid "Display Options"
 msgstr ""
@@ -845,73 +913,259 @@ msgstr ""
 msgid "e.g. 150"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:20
+#: react_app/components/teasers/builder-modal/general-settings.jsx:22
 msgid "Widget Configuration"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:23
+#: react_app/components/teasers/builder-modal/general-settings.jsx:25
 msgid "Choose a layout style and name your widget."
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:32
+#: react_app/components/teasers/builder-modal/general-settings.jsx:34
 msgid "Widget Name"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:37
+#: react_app/components/teasers/builder-modal/general-settings.jsx:39
 msgid "e.g. Homepage Testimonials Carousel"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:48
+#: react_app/components/teasers/builder-modal/general-settings.jsx:50
 msgid "Select Layout Type"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:61
+#: react_app/components/teasers/builder-modal/general-settings.jsx:63
 msgid "Grid View"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:75
+#: react_app/components/teasers/builder-modal/general-settings.jsx:77
 msgid "List View"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/general-settings.jsx:89
+#: react_app/components/teasers/builder-modal/general-settings.jsx:91
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:92
 #: react_app/components/teasers/reviewgrid/index.jsx:133
 #: react_app/components/teasers/widgets-builder/index.jsx:140
 msgid "Carousel"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:72
+#: react_app/components/teasers/builder-modal/general-settings.jsx:105
+#: react_app/components/teasers/builder-modal/index.jsx:129
+msgid "Notification"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/index.jsx:105
 msgid "General & Layout"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:83
+#: react_app/components/teasers/builder-modal/index.jsx:116
 msgid "Content Filters"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:94
+#: react_app/components/teasers/builder-modal/index.jsx:140
+msgid "Display Rules"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/index.jsx:154
 msgid "Display Settings"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:114
-#: react_app/components/teasers/builder-modal/index.jsx:122
+#: react_app/components/teasers/builder-modal/index.jsx:176
+#: react_app/components/teasers/builder-modal/index.jsx:184
 msgid "Create New Widget"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:126
+#: react_app/components/teasers/builder-modal/index.jsx:188
 msgid "Close modal"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:211
+#: react_app/components/teasers/builder-modal/index.jsx:279
 msgid "Cancel"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:217
+#: react_app/components/teasers/builder-modal/index.jsx:285
 #: react_app/components/teasers/components/utils.jsx:50
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:236
+#: react_app/components/teasers/builder-modal/index.jsx:304
 #: react_app/components/teasers/components/utils.jsx:39
 msgid "PRO"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:82
+msgid "Grid view"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:83
+msgid "Show reviews in a responsive grid of cards."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:87
+msgid "List view"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:88
+msgid "Stack reviews in a clean, single-column list."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:93
+msgid "Slide through reviews with arrows and dots."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:97
+msgid "Review notifications"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/layout-preview.jsx:98
+msgid "Show live reviews as popups across your site."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:7
+msgid "Top left"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:8
+msgid "Top right"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:9
+msgid "Bottom left"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:10
+msgid "Bottom right"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:57
+msgid "seconds"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:60
+msgid "Trust Card"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:60
+msgid "Light card with stars and a progress line."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:61
+msgid "Glass Capsule"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:61
+msgid "Compact dark capsule that expands on hover."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:67
+msgid "Template"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:68
+msgid "Choose how each review notification looks."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:71
+msgid "Notification template"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:97
+msgid "Accent color"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:100
+msgid "Template default"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:103
+msgid "Use template default"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:110
+msgid "Position and timing"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:111
+msgid "Where the notification sits and how long it stays."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:115
+msgid "Position"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:116
+msgid "Notification position"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:135
+msgid "Initial delay"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:135
+msgid "Wait before the first notification."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:136
+msgid "Display duration"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:136
+msgid "How long each notification stays."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:137
+msgid "Gap between notifications"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:137
+msgid "Pause before the next one."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:138
+msgid "Reviews per page view"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:138
+msgid "Most reviews shown on one page load."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:142
+msgid "Loop through reviews"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:142
+msgid "After the last review, start again from the first."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:146
+msgid "Behavior"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:150
+msgid "Show close button"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:150
+msgid "Let visitors dismiss the notification."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:154
+msgid "Remember dismissal"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:154
+msgid "0 shows it again on every page load."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:156
+msgid "Click action"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:158
+msgid "Open review on Trustpilot"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/notification-settings.jsx:159
+msgid "Nothing"
 msgstr ""
 
 #: react_app/components/teasers/components/utils.jsx:5

@@ -6,13 +6,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Promotional admin notice for Reviewkit Pro.
+ * Feature announcement notice for Reviewkit Pro.
  *
- * Shows on the Dashboard and Plugins screens only. Dismissible per user.
+ * Announces the Smart Notification Bar. Shows to all admin users on every
+ * admin screen until dismissed.
  */
 class Notice {
 
-	const DISMISS_META = 'gutensuite_reviewkit_pro_notice_dismissed';
+	const DISMISS_META = 'gutensuite_reviewkit_smart_nb_notice_dismissed';
 
 	/**
 	 * Register hooks.
@@ -20,7 +21,7 @@ class Notice {
 	public function __construct() {
 		add_action( 'gutensuite_reviewkit_notices', array( $this, 'gutensuite_reviewkit_notices' ) );
 		do_action( 'gutensuite_reviewkit_notices' );
-		add_action( 'wp_ajax_gutensuite_reviewkit_dismiss_pro_notice', array( $this, 'ajax_dismiss' ) );
+		add_action( 'wp_ajax_gutensuite_reviewkit_dismiss_smart_nb_notice', array( $this, 'ajax_dismiss' ) );
 	}
 
 
@@ -34,7 +35,7 @@ class Notice {
 	}
 
 	/**
-	 * Whether the notice should render on the current screen.
+	 * Whether the notice should render for the current user.
 	 *
 	 * @return bool
 	 */
@@ -43,25 +44,16 @@ class Notice {
 			return false;
 		}
 
-		if ( defined( 'GUTENSUITE_REVIEWKITPRO_VERSION' ) ) {
-			return false;
-		}
-
-		$screen = get_current_screen();
-		if ( ! $screen || ! in_array( $screen->id, array( 'dashboard', 'plugins', 'toplevel_page_gutensuite/reviewkit' ), true ) ) {
-			return false;
-		}
-
-		return ! get_user_meta( get_current_user_id(), self::DISMISS_META, true );
+		return ! get_user_meta( get_current_user_id(), self::DISMISS_META, true ) && ! defined( 'GUTENSUITE_REVIEWKITPRO_VERSION' );
 	}
 
 	/**
-	 * Promotion URL.
+	 * Learn more URL.
 	 *
 	 * @return string
 	 */
 	private function get_promo_url() {
-		return apply_filters( 'gutensuite_reviewkit_pro_notice_url', 'https://reviewkit.gutensuite.net/pricing' );
+		return apply_filters( 'gutensuite_reviewkit_smart_nb_notice_url', 'https://reviewkit.gutensuite.net/showcase' );
 	}
 
 	/**
@@ -75,35 +67,29 @@ class Notice {
 		}
 
 		$promo_url = esc_url( $this->get_promo_url() );
-		$nonce     = wp_create_nonce( 'gsk_dismiss_pro_notice' );
+		$nonce     = wp_create_nonce( 'gsk_dismiss_smart_nb_notice' );
 		$ajax_url  = esc_url( admin_url( 'admin-ajax.php' ) );
 		?>
-		<style id="gsk-pro-notice-css">
-			.gsk-pro-notice {
-				--gsk-notice-accent: #ffffff;
-				--gsk-notice-accent-hover: #e8e8e8;
-				--gsk-notice-surface: #0e0f12;
-				--gsk-notice-surface-raised: #1a1c22;
-				--gsk-notice-border: #2e3138;
-				--gsk-notice-text: #f2f3f5;
-				--gsk-notice-text-muted: rgba(255, 255, 255, 0.78);
-				--gsk-notice-text-faint: rgba(255, 255, 255, 0.55);
-				--gsk-notice-divider: rgba(255, 255, 255, 0.16);
+		<style id="gsk-smart-nb-notice-css">
+			.gsk-nb-notice {
+				--gsk-nb-brand: #6c3ff2;
+				--gsk-nb-brand-deep: #5a31d6;
+				--gsk-nb-brand-ink: #4f2ec4;
 				box-sizing: border-box;
 				margin-block: 16px 8px;
 				margin-inline: 2px 20px;
 				display: flex;
 				align-items: stretch;
-				border: 1px solid var(--gsk-notice-border);
+				border: 1px solid var(--gsk-nb-brand-deep);
 				border-radius: 10px;
-				background: linear-gradient(100deg, var(--gsk-notice-surface) 0%, var(--gsk-notice-surface-raised) 100%);
-				color: var(--gsk-notice-text);
+				background: var(--gsk-nb-brand);
+				color: #ffffff;
 				position: relative;
 				overflow: hidden;
-				animation: gsk-notice-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+				animation: gsk-nb-notice-in 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 				transition: opacity 160ms ease-out, transform 160ms ease-out;
 			}
-			@keyframes gsk-notice-in {
+			@keyframes gsk-nb-notice-in {
 				from {
 					opacity: 0;
 					transform: translateY(-6px) scale(0.985);
@@ -117,11 +103,11 @@ class Notice {
 					transform: none;
 				}
 			}
-			.gsk-pro-notice.is-dismissing {
+			.gsk-nb-notice.is-dismissing {
 				opacity: 0;
 				transform: translateY(-4px);
 			}
-			.gsk-pro-notice__body {
+			.gsk-nb-notice__body {
 				flex: 1;
 				min-width: 0;
 				display: flex;
@@ -129,24 +115,24 @@ class Notice {
 				gap: 24px;
 				padding: 18px 56px 18px 22px;
 			}
-			.gsk-pro-notice__intro {
+			.gsk-nb-notice__intro {
+				flex: 1;
 				min-width: 0;
 			}
-			.gsk-pro-notice__chip {
+			.gsk-nb-notice__chip {
 				display: inline-block;
 				margin: 0 0 8px;
 				padding: 3px 8px;
-				border: 1px solid rgba(255, 255, 255, 0.4);
 				border-radius: 4px;
-				background: rgba(255, 255, 255, 0.08);
-				color: var(--gsk-notice-accent);
+				background: #ffffff;
+				color: var(--gsk-nb-brand-ink);
 				font-size: 11px;
 				font-weight: 600;
 				line-height: 1.4;
 				letter-spacing: 0.08em;
 				text-transform: uppercase;
 			}
-			.gsk-pro-notice__title {
+			.gsk-nb-notice__title {
 				margin: 0 0 4px;
 				padding: 0;
 				font-size: 17px;
@@ -154,77 +140,114 @@ class Notice {
 				line-height: 1.3;
 				color: #ffffff;
 			}
-			.gsk-pro-notice__text {
+			.gsk-nb-notice__text {
 				margin: 0;
+				max-width: 62ch;
 				font-size: 13px;
 				line-height: 1.55;
-				color: var(--gsk-notice-text-muted);
+				color: rgba(255, 255, 255, 0.92);
 			}
-			.gsk-pro-notice__price {
+			.gsk-nb-notice__preview {
 				flex: none;
-				text-align: end;
+				width: 200px;
 			}
-			.gsk-pro-notice__price-label {
+			.gsk-nb-notice__page {
+				position: relative;
+				height: 112px;
+				padding: 10px;
+				border-radius: 6px;
+				background: #ffffff;
+				overflow: hidden;
+			}
+			.gsk-nb-notice__page-bar,
+			.gsk-nb-notice__page-block {
 				display: block;
-				margin-block-end: 2px;
-				font-size: 11px;
-				font-weight: 600;
-				line-height: 1.4;
-				letter-spacing: 0.06em;
-				text-transform: uppercase;
-				color: var(--gsk-notice-text-faint);
+				border-radius: 3px;
+				background: #e9ecf4;
 			}
-			.gsk-pro-notice__price-value {
-				display: block;
-				font-size: 30px;
-				font-weight: 700;
-				line-height: 1.05;
-				color: var(--gsk-notice-accent);
-				font-variant-numeric: tabular-nums;
+			.gsk-nb-notice__page-bar {
+				height: 8px;
+				margin-bottom: 9px;
 			}
-			.gsk-pro-notice__timer {
-				flex: none;
+			.gsk-nb-notice__page-block {
+				height: 6px;
+				margin-bottom: 6px;
+			}
+			.gsk-nb-notice__page-block--title {
+				width: 55%;
+				height: 10px;
+				background: #dfe3ee;
+			}
+			.gsk-nb-notice__page-block--short {
+				width: 72%;
+			}
+			.gsk-nb-notice__toast {
+				position: absolute;
+				inset-inline-start: 8px;
+				bottom: 8px;
 				display: flex;
-				flex-direction: column;
-				justify-content: center;
-				gap: 2px;
-				padding: 18px 22px;
-				border-inline-start: 1px dashed var(--gsk-notice-divider);
-				text-align: center;
+				gap: 6px;
+				width: 72%;
+				padding: 8px;
+				border-radius: 6px;
+				background: #ffffff;
+				box-shadow: 0 4px 12px rgba(20, 30, 70, 0.22);
 			}
-			.gsk-pro-notice__timer-label {
-				font-size: 11px;
-				font-weight: 600;
-				line-height: 1.4;
-				letter-spacing: 0.08em;
-				text-transform: uppercase;
-				color: var(--gsk-notice-text-faint);
+			.gsk-nb-notice__toast-avatar {
+				flex: none;
+				width: 18px;
+				height: 18px;
+				border-radius: 50%;
+				background: #e3f6ee;
 			}
-			.gsk-pro-notice__timer-digits {
-				font-size: 20px;
-				font-weight: 600;
-				line-height: 1.2;
-				color: #ffffff;
-				font-variant-numeric: tabular-nums;
+			.gsk-nb-notice__toast-body {
+				flex: 1;
+				min-width: 0;
 			}
-			.gsk-pro-notice__actions {
+			.gsk-nb-notice__toast-stars {
+				display: flex;
+				gap: 1px;
+				margin-bottom: 4px;
+			}
+			.gsk-nb-notice__toast-stars i {
+				width: 7px;
+				height: 7px;
+				background: #00b67a;
+			}
+			.gsk-nb-notice__toast-line {
+				display: block;
+				height: 4px;
+				border-radius: 2px;
+				background: rgba(61, 69, 96, 0.24);
+			}
+			.gsk-nb-notice__toast-line--short {
+				width: 62%;
+				margin-top: 3px;
+			}
+			.gsk-nb-notice__toast-progress {
+				position: absolute;
+				inset-inline-start: 0;
+				bottom: 0;
+				width: 58%;
+				height: 2px;
+				background: #00b67a;
+			}
+			.gsk-nb-notice__actions {
 				flex: none;
 				display: flex;
 				align-items: center;
 				padding: 18px 22px;
-				border-inline-start: 1px dashed var(--gsk-notice-divider);
+				border-inline-start: 1px solid rgba(255, 255, 255, 0.28);
 			}
-			.gsk-pro-notice__cta {
-				position: relative;
-				overflow: hidden;
+			.gsk-nb-notice__cta {
 				display: inline-flex;
 				align-items: center;
 				justify-content: center;
 				min-height: 36px;
 				padding: 7px 14px;
 				border-radius: 6px;
-				background: var(--gsk-notice-accent);
-				color: #17181a;
+				background: #ffffff;
+				color: var(--gsk-nb-brand-ink);
 				font-size: 13px;
 				font-weight: 600;
 				line-height: 1.2;
@@ -232,29 +255,14 @@ class Notice {
 				white-space: nowrap;
 				transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 150ms ease-out;
 			}
-			.gsk-pro-notice__cta::after {
-				content: "";
-				position: absolute;
-				inset-block: 0;
-				inset-inline-start: -60%;
-				width: 40%;
-				background: rgba(0, 0, 0, 0.08);
-				transform: skewX(-20deg);
-				opacity: 0;
-			}
-			.gsk-pro-notice__cta:hover,
-			.gsk-pro-notice__cta:focus {
-				background: var(--gsk-notice-accent-hover);
-				color: #17181a;
+			.gsk-nb-notice__cta:hover,
+			.gsk-nb-notice__cta:focus {
+				background: #f3efff;
+				color: var(--gsk-nb-brand-ink);
 				text-decoration: none;
 				transform: translateY(-1px);
 			}
-			.gsk-pro-notice__cta:hover::after {
-				opacity: 1;
-				transform: skewX(-20deg) translateX(400%);
-				transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1), opacity 120ms ease-out;
-			}
-			.gsk-pro-notice__dismiss {
+			.gsk-nb-notice__dismiss {
 				position: absolute;
 				top: 8px;
 				inset-inline-end: 8px;
@@ -267,131 +275,97 @@ class Notice {
 				border: 0;
 				border-radius: 6px;
 				background: transparent;
-				color: rgba(255, 255, 255, 0.6);
+				color: rgba(255, 255, 255, 0.75);
 				cursor: pointer;
 			}
-			.gsk-pro-notice__dismiss:hover {
-				background: rgba(255, 255, 255, 0.1);
+			.gsk-nb-notice__dismiss:hover {
+				background: rgba(255, 255, 255, 0.16);
 				color: #ffffff;
 			}
-			.gsk-pro-notice__dismiss:focus,
-			.gsk-pro-notice__cta:focus {
+			.gsk-nb-notice__dismiss:focus,
+			.gsk-nb-notice__cta:focus {
 				box-shadow: none;
 			}
-			.gsk-pro-notice__dismiss:focus-visible,
-			.gsk-pro-notice__cta:focus-visible {
-				outline: 2px solid var(--gsk-notice-accent);
+			.gsk-nb-notice__dismiss:focus-visible,
+			.gsk-nb-notice__cta:focus-visible {
+				outline: 2px solid #ffffff;
 				outline-offset: 2px;
 			}
 			@media (max-width: 782px) {
-				.gsk-pro-notice {
+				.gsk-nb-notice {
 					flex-direction: column;
 				}
-				.gsk-pro-notice__body {
+				.gsk-nb-notice__body {
 					flex-direction: column;
 					align-items: flex-start;
-					gap: 12px;
+					gap: 14px;
 					padding: 16px 44px 16px 16px;
 				}
-				.gsk-pro-notice__price {
-					text-align: start;
+				.gsk-nb-notice__preview {
+					width: 100%;
+					max-width: 280px;
 				}
-				.gsk-pro-notice__timer,
-				.gsk-pro-notice__actions {
+				.gsk-nb-notice__actions {
 					border-inline-start: 0;
-					border-block-start: 1px dashed var(--gsk-notice-divider);
-				}
-				.gsk-pro-notice__timer {
-					flex-direction: row;
-					align-items: baseline;
-					gap: 10px;
-					padding: 12px 16px;
-					text-align: start;
-				}
-				.gsk-pro-notice__actions {
+					border-block-start: 1px solid rgba(255, 255, 255, 0.28);
 					padding: 12px 16px 16px;
 				}
 			}
 			@media (prefers-reduced-motion: reduce) {
-				.gsk-pro-notice,
-				.gsk-pro-notice__cta {
+				.gsk-nb-notice,
+				.gsk-nb-notice__cta {
 					animation: none;
 					transition: none;
-				}
-				.gsk-pro-notice__cta::after {
-					display: none;
 				}
 			}
 		</style>
 
-		<div id="gsk-pro-notice" class="gsk-pro-notice">
-			<div class="gsk-pro-notice__body">
-				<div class="gsk-pro-notice__intro">
-					<span class="gsk-pro-notice__chip"><?php esc_html_e( 'Cyber Monday', 'gutensuite-reviewkit' ); ?></span>
-					<p class="gsk-pro-notice__title">
-						<?php esc_html_e( 'Reviewkit Pro is on sale', 'gutensuite-reviewkit' ); ?>
+		<div id="gsk-smart-nb-notice" class="gsk-nb-notice">
+			<div class="gsk-nb-notice__body">
+				<div class="gsk-nb-notice__intro">
+					<span class="gsk-nb-notice__chip"><?php esc_html_e( 'New in Reviewkit Pro v1.2.0', 'gutensuite-reviewkit' ); ?></span>
+					<p class="gsk-nb-notice__title">
+						<?php esc_html_e( 'Meet the Smart Notification Bar', 'gutensuite-reviewkit' ); ?>
 					</p>
-					<p class="gsk-pro-notice__text">
-						<?php esc_html_e( 'Build review widgets without code. Every plan is discounted through Dec 7.', 'gutensuite-reviewkit' ); ?>
+					<p class="gsk-nb-notice__text">
+						<?php esc_html_e( 'Show your latest Trustpilot reviews in a floating notification bar that updates as new reviews arrive. Now available in Reviewkit Pro.', 'gutensuite-reviewkit' ); ?>
 					</p>
 				</div>
-				<div class="gsk-pro-notice__price">
-					<span class="gsk-pro-notice__price-label"><?php esc_html_e( 'Plans start at', 'gutensuite-reviewkit' ); ?></span>
-					<span class="gsk-pro-notice__price-value">$9.99</span>
+				<div class="gsk-nb-notice__preview" aria-hidden="true">
+					<div class="gsk-nb-notice__page">
+						<span class="gsk-nb-notice__page-bar"></span>
+						<span class="gsk-nb-notice__page-block gsk-nb-notice__page-block--title"></span>
+						<span class="gsk-nb-notice__page-block gsk-nb-notice__page-block--short"></span>
+						<div class="gsk-nb-notice__toast">
+							<span class="gsk-nb-notice__toast-avatar"></span>
+							<span class="gsk-nb-notice__toast-body">
+								<span class="gsk-nb-notice__toast-stars"><i></i><i></i><i></i><i></i><i></i></span>
+								<span class="gsk-nb-notice__toast-line"></span>
+								<span class="gsk-nb-notice__toast-line gsk-nb-notice__toast-line--short"></span>
+							</span>
+							<span class="gsk-nb-notice__toast-progress"></span>
+						</div>
+					</div>
 				</div>
 			</div>
-			<div class="gsk-pro-notice__timer">
-				<span class="gsk-pro-notice__timer-label"><?php esc_html_e( 'Ends Dec 7', 'gutensuite-reviewkit' ); ?></span>
-				<span class="gsk-pro-notice__timer-digits" aria-hidden="true">7d --:--:--</span>
-			</div>
-			<div class="gsk-pro-notice__actions">
-				<a class="gsk-pro-notice__cta" href="<?php echo esc_url( $promo_url ); ?>" target="_blank" rel="noopener noreferrer">
-					<?php esc_html_e( 'Claim the deal', 'gutensuite-reviewkit' ); ?>
+			<div class="gsk-nb-notice__actions">
+				<a class="gsk-nb-notice__cta" href="<?php echo esc_url( $promo_url ); ?>" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e( 'Learn more', 'gutensuite-reviewkit' ); ?>
 				</a>
 			</div>
-			<button type="button" class="gsk-pro-notice__dismiss" aria-label="<?php esc_attr_e( 'Dismiss this notice', 'gutensuite-reviewkit' ); ?>">
+			<button type="button" class="gsk-nb-notice__dismiss" aria-label="<?php esc_attr_e( 'Dismiss this notice', 'gutensuite-reviewkit' ); ?>">
 				<span class="dashicons dashicons-no-alt" aria-hidden="true"></span>
 			</button>
 		</div>
 
 		<script>
 			( function() {
-				var notice = document.getElementById( 'gsk-pro-notice' );
+				var notice = document.getElementById( 'gsk-smart-nb-notice' );
 				if ( ! notice ) {
 					return;
 				}
 
-				var digits = notice.querySelector( '.gsk-pro-notice__timer-digits' );
-				var label  = notice.querySelector( '.gsk-pro-notice__timer-label' );
-
-				function pad( value ) {
-					return ( value < 10 ? '0' : '' ) + value;
-				}
-
-				function tick() {
-					var now  = new Date();
-					var end  = new Date( now.getFullYear(), 11, 7, 23, 59, 59 );
-					var left = Math.max( 0, Math.floor( ( end.getTime() - now.getTime() ) / 1000 ) );
-					var days = Math.floor( left / 86400 );
-					var rem  = left % 86400;
-					var hours = Math.floor( rem / 3600 );
-					var mins  = Math.floor( ( rem % 3600 ) / 60 );
-					var secs  = rem % 60;
-
-					digits.textContent = days + 'd ' + pad( hours ) + ':' + pad( mins ) + ':' + pad( secs );
-
-					if ( 0 === left ) {
-						window.clearInterval( countdown );
-						if ( label ) {
-							label.textContent = '<?php echo esc_js( __( 'Sale ended', 'gutensuite-reviewkit' ) ); ?>';
-						}
-					}
-				}
-
-				tick();
-				var countdown = window.setInterval( tick, 1000 );
-
-				var button = notice.querySelector( '.gsk-pro-notice__dismiss' );
+				var button = notice.querySelector( '.gsk-nb-notice__dismiss' );
 				button.addEventListener( 'click', function() {
 					notice.classList.add( 'is-dismissing' );
 					window.setTimeout( function() {
@@ -399,7 +373,7 @@ class Notice {
 					}, 180 );
 
 					var body = new URLSearchParams();
-					body.append( 'action', 'gutensuite_reviewkit_dismiss_pro_notice' );
+					body.append( 'action', 'gutensuite_reviewkit_dismiss_smart_nb_notice' );
 					body.append( 'nonce', '<?php echo esc_js( $nonce ); ?>' );
 
 					fetch( '<?php echo esc_js( $ajax_url ); ?>', {
@@ -419,7 +393,7 @@ class Notice {
 	 * @return void
 	 */
 	public function ajax_dismiss() {
-		check_ajax_referer( 'gsk_dismiss_pro_notice', 'nonce' );
+		check_ajax_referer( 'gsk_dismiss_smart_nb_notice', 'nonce' );
 
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_send_json_error( array( 'message' => __( 'You are not allowed to do that.', 'gutensuite-reviewkit' ) ), 403 );
