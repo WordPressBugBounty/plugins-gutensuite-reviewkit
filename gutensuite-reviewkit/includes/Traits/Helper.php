@@ -14,6 +14,40 @@ defined( 'ABSPATH' ) || exit;
  */
 trait Helper {
 	/**
+	 * Build the request args used for every call to the Reviews API.
+	 *
+	 * Shared by the manual "Sync Reviews" AJAX call and the scheduled cron
+	 * sync so both always use identical transport settings (including SSL).
+	 *
+	 * @return array wp_remote_get() args.
+	 */
+	public function get_api_request_args() {
+		$user_agent = apply_filters( 'gutensuite/reviewkit/user_agent', 'WordPress/' . get_bloginfo( 'version' ) . '; ' . get_bloginfo( 'url' ) );
+
+		/**
+		 * Filters whether the API's SSL certificate is verified.
+		 *
+		 * Defaults to false to match the long-standing behaviour of the manual
+		 * sync. Return true once api.gutensuite.net serves a valid certificate.
+		 *
+		 * @param bool $sslverify Whether to verify the SSL certificate.
+		 */
+		$sslverify = (bool) apply_filters( 'gutensuite/reviewkit/api_sslverify', false );
+
+		return array(
+			'timeout'     => 30,
+			'sslverify'   => $sslverify,
+			'redirection' => 5,
+			'httpversion' => '1.1',
+			'user-agent'  => $user_agent,
+			'headers'     => array(
+				'Accept'       => 'application/json',
+				'Content-Type' => 'application/json',
+			),
+		);
+	}
+
+	/**
 	 * Process domain string.
 	 *
 	 * @param string $domain Domain string.

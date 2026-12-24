@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Reviewkit 1.2.7\n"
+"Project-Id-Version: Reviewkit 1.2.8\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gutensuite-reviewkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T11:18:00+00:00\n"
+"POT-Creation-Date: 2026-12-24T19:03:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: gutensuite-reviewkit\n"
@@ -40,11 +40,11 @@ msgstr ""
 msgid "Settings saved successfully"
 msgstr ""
 
-#: includes/Admin/Ajax.php:149
+#: includes/Admin/Ajax.php:135
 msgid "You are not authorized to delete the cache"
 msgstr ""
 
-#: includes/Admin/Ajax.php:154
+#: includes/Admin/Ajax.php:140
 msgid "Cache deleted successfully"
 msgstr ""
 
@@ -260,20 +260,20 @@ msgstr ""
 msgid "days"
 msgstr ""
 
-#: react_app/components/helper/input-fields.js:84
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:11
+#: react_app/components/helper/input-fields.js:113
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:46
 #: react_app/components/teasers/builder-modal/display-rules.jsx:19
 msgid "Desktop"
 msgstr ""
 
-#: react_app/components/helper/input-fields.js:85
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:12
+#: react_app/components/helper/input-fields.js:114
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:47
 #: react_app/components/teasers/builder-modal/display-rules.jsx:20
 msgid "Tablet"
 msgstr ""
 
-#: react_app/components/helper/input-fields.js:86
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:13
+#: react_app/components/helper/input-fields.js:115
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:48
 #: react_app/components/teasers/builder-modal/display-rules.jsx:21
 msgid "Mobile"
 msgstr ""
@@ -417,39 +417,39 @@ msgid "Sync Reviews"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:9
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:48
-#: react_app/components/teasers/builder-modal/index.jsx:165
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:137
+#: react_app/components/teasers/builder-modal/index.jsx:182
 msgid "Carousel Options"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:18
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:63
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:152
 #: react_app/components/teasers/reviewgrid/index.jsx:140
 msgid "Autoplay"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:26
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:118
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:207
 msgid "Autoplay Delay (ms)"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:34
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:149
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:280
 msgid "Loop"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:41
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:170
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:303
 msgid "Slides Per View"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:48
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:202
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:337
 msgid "Space Between (px)"
 msgstr ""
 
 #: react_app/components/pages/settings/carousel-options.jsx:56
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:228
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:366
 #: react_app/components/teasers/builder-modal/display-settings.jsx:172
 msgid "Pagination"
 msgstr ""
@@ -476,7 +476,7 @@ msgid "Pagination Control"
 msgstr ""
 
 #: react_app/components/pages/settings/global-options.jsx:43
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:4
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:5
 #: react_app/components/teasers/builder-modal/display-settings.jsx:175
 msgid "None"
 msgstr ""
@@ -663,60 +663,183 @@ msgstr ""
 msgid "Custom accent color"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:5
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:6
 msgid "Bullets"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:6
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:7
 msgid "Fraction"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:7
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:8
 msgid "Progress Bar"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:51
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:9
+msgid "Scrollbar"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:17
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:22
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:35
+msgid "Default"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:18
+msgid "Top"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:19
+msgid "Bottom"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:23
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:37
+msgid "Top Left"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:24
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:38
+msgid "Top Center"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:25
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:39
+msgid "Top Right"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:26
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:40
+msgid "Bottom Left"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:27
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:41
+msgid "Bottom Center"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:28
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:42
+msgid "Bottom Right"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:36
+msgid "Outer"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:140
 msgid "Configure carousel behavior (autoplay, speed, slides, etc.)."
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:66
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:155
 msgid "Automatically advance slides at a set interval."
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:89
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:178
 msgid "Pause on Hover"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:92
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:181
 msgid "Pause autoplay when the user hovers over the carousel."
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:123
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:212
 msgid "e.g. 3000"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:133
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:222
 msgid "Speed (ms)"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:138
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:227
 msgid "e.g. 300"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:152
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:236
+msgid "Effect"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:244
+msgid "Default (Slide)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:245
+msgid "Coverflow"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:246
+msgid "Cards"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:252
+msgid "Rotate (deg)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:253
+msgid "Stretch (px)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:254
+msgid "Depth (px)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:255
+msgid "Modifier"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:256
+msgid "Scale"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:257
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:269
+msgid "Slide Shadows"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:259
+msgid "Odd numbers for Slides Per View (3, 5) look best — slides are centered."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:266
+msgid "Offset per Card (px)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:267
+msgid "Rotate per Card (deg)"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:268
+msgid "Rotate Cards"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:271
+msgid "Cards shows one card at a time, so Slides Per View and Space Between are not used. Looping needs at least 9 reviews (7 with Rotate Cards off)."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:283
 msgid "Continuously loop through slides without stopping at the ends."
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:214
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:349
 msgid "e.g. 16"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:248
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:385
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:392
+msgid "Pagination Position"
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:401
 msgid "Arrow Navigation"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/carousel-settings.jsx:251
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:404
 msgid "Show previous and next arrow buttons on the carousel."
+msgstr ""
+
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:428
+#: react_app/components/teasers/builder-modal/carousel-settings.jsx:435
+msgid "Arrow Position"
 msgstr ""
 
 #: react_app/components/teasers/builder-modal/display-rules.jsx:5
@@ -949,45 +1072,45 @@ msgid "Carousel"
 msgstr ""
 
 #: react_app/components/teasers/builder-modal/general-settings.jsx:105
-#: react_app/components/teasers/builder-modal/index.jsx:129
+#: react_app/components/teasers/builder-modal/index.jsx:146
 msgid "Notification"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:105
+#: react_app/components/teasers/builder-modal/index.jsx:122
 msgid "General & Layout"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:116
+#: react_app/components/teasers/builder-modal/index.jsx:133
 msgid "Content Filters"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:140
+#: react_app/components/teasers/builder-modal/index.jsx:157
 msgid "Display Rules"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:154
+#: react_app/components/teasers/builder-modal/index.jsx:171
 msgid "Display Settings"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:176
-#: react_app/components/teasers/builder-modal/index.jsx:184
+#: react_app/components/teasers/builder-modal/index.jsx:193
+#: react_app/components/teasers/builder-modal/index.jsx:201
 msgid "Create New Widget"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:188
+#: react_app/components/teasers/builder-modal/index.jsx:205
 msgid "Close modal"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:279
+#: react_app/components/teasers/builder-modal/index.jsx:306
 msgid "Cancel"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:285
+#: react_app/components/teasers/builder-modal/index.jsx:312
 #: react_app/components/teasers/components/utils.jsx:50
 msgid "Upgrade to Pro"
 msgstr ""
 
-#: react_app/components/teasers/builder-modal/index.jsx:304
+#: react_app/components/teasers/builder-modal/index.jsx:331
 #: react_app/components/teasers/components/utils.jsx:39
 msgid "PRO"
 msgstr ""

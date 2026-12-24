@@ -1,10 +1,10 @@
 === Reviewkit – Trustpilot Reviews Widget & Embed ===
-Contributors: gutensuite
+Contributors: gutensuite, hrrarya
 Tags: trustpilot, reviews, testimonials, trust badges, social proof
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.7
+Stable tag: 1.2.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Easily embed and showcase Trustpilot reviews on your WordPress site to build trust and boost conversions.
@@ -120,6 +120,13 @@ Reviewkit is designed to work with any properly coded WordPress theme. The widge
 
 
 == Changelog ==
+
+= 1.2.8 - 25/12/2026 =
+- New: Widget Builder previews Pro carousel options - Arrow Position, Pagination Position, Scrollbar pagination and the Coverflow and Cards effects
+- New: Visual position picker in the Widget Builder with mini previews
+- Fixed: Page scrolling sideways on small screens when a carousel effect was active
+- Fixed: Cron Error while fetching reviews
+- Few minor bug fixes & improvements
 
 = 1.2.7 - 08/12/2026 =
 - New: Notification Bar teaser in the review widget builder, previewing the Pro notification layout

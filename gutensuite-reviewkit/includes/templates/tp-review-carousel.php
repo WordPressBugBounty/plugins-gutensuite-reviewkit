@@ -11,7 +11,7 @@ $rating_text = gtp_get_rating_text();
 
 $carousel_settings = array(
 	'autoplay'        => true,
-	'delay'           => 3000,
+	'autoplay_delay'  => 3000,
 	'loop'            => true,
 	'pause_on_hover'  => true,
 	'slides_per_view' => array(

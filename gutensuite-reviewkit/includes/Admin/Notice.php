@@ -53,7 +53,7 @@ class Notice {
 	 * @return string
 	 */
 	private function get_promo_url() {
-		return apply_filters( 'gutensuite_reviewkit_smart_nb_notice_url', 'https://reviewkit.gutensuite.net/showcase' );
+		return apply_filters( 'gutensuite_reviewkit_smart_nb_notice_url', 'https://reviewkit.gutensuite.net/pricing' );
 	}
 
 	/**

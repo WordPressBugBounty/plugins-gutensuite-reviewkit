@@ -76,21 +76,7 @@ class Ajax {
 
 		$api_url = GUTENSUITE_REVIEWKIT_TP_API . urlencode( $domain ); // phpcs:ignore
 
-		error_log( apply_filters('gutensuite/reviewkit/user_agent', 'WordPress/' . get_bloginfo( 'version' ) . '; ' . get_bloginfo( 'url' )) );
-
-		$args = array(
-			'timeout'     => 30,
-			'sslverify'   => false,
-			'redirection' => 5,
-			'httpversion' => '1.1',
-			'user-agent'  => apply_filters('gutensuite/reviewkit/user_agent', 'WordPress/' . get_bloginfo( 'version' ) . '; ' . get_bloginfo( 'url' )),
-			'headers'     => array(
-				'Accept'       => 'application/json',
-				'Content-Type' => 'application/json',
-			),
-		);
-
-		$response = wp_remote_get( $api_url, $args );
+		$response = wp_remote_get( $api_url, $this->get_api_request_args() );
 
 		if ( is_wp_error( $response ) ) {
 			wp_send_json_error(

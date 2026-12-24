@@ -43,20 +43,10 @@ class Cron {
 
 		$api_url = GUTENSUITE_REVIEWKIT_TP_API . urlencode( $domain ); // phpcs:ignore
 
-		$args = array(
-			'timeout'     => 30,
-			'redirection' => 5,
-			'httpversion' => '1.1',
-			'user-agent'  => 'WordPress/' . get_bloginfo( 'version' ) . '; ' . get_bloginfo( 'url' ),
-			'headers'     => array(
-				'Accept'       => 'application/json',
-				'Content-Type' => 'application/json',
-			),
-		);
-
-		$response = wp_remote_get( $api_url, $args );
+		$response = wp_remote_get( $api_url, $this->get_api_request_args() );
 
 		if ( is_wp_error( $response ) ) {
+			error_log( 'Gutensuite ReviewKit cron sync failed: ' . $response->get_error_message() ); // phpcs:ignore
 			return;
 		}
 
